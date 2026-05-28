@@ -1,0 +1,16 @@
+// utils/prisma.ts
+import { PrismaClient } from '@prisma/client'
+
+const globalForPrisma = globalThis as unknown as { prisma: PrismaClient }
+
+export const prisma =
+  globalForPrisma.prisma ||
+  new PrismaClient({
+    datasources: {
+      db: {
+        url: process.env.DATABASE_URL, // Prisma 7 සඳහා අත්‍යවශ්‍ය යාවත්කාලීන කිරීම
+      },
+    },
+  })
+
+if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma
