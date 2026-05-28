@@ -1,14 +1,12 @@
-// app/auth/login/actions.ts
 "use server";
 
 import { prisma } from "../../../utils/prisma";
 
-// පරිශීලකයාගේ Role එක දත්ත සමුදායෙන් සෙවීම
 export async function checkUserRole(email: string) {
   try {
     const user = await prisma.user.findUnique({
       where: { email: email },
-      select: { role: true } // අපිට අවශ්‍ය Role එක පමණක් බැවින් එය පමණක් ගෙන්වා ගනිමු
+      select: { role: true } 
     });
 
     if (!user) {
